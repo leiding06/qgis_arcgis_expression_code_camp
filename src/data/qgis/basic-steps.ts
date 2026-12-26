@@ -1060,7 +1060,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     Syntax: if( condition, value_if_true, value_if_false )
 
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> Apart from the attribute table's field calculator, this is also extremely useful for dynamic labels! 
+    <strong>Real-world tip:</strong> Apart from the attribute table's field calculator, this is also extremely useful for dynamic labels! 
     For example, you can show different text sizes based on feature importance: 
     if( "importance" = 'high', 14, 10 ) in label font size expression.
     </p>`,
@@ -1126,7 +1126,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     This creates a chain: if condition1 is true → value1, else if condition2 is true → value2, else → value3.
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> Nested IFs are great for categorizing data into multiple groups.
+    <strong>Real-world tip:</strong> Nested IFs are great for categorizing data into multiple groups.
     However, if you have many conditions (more than 3-4), CASE WHEN (next step) is cleaner and easier to read.
     </p>`,
     
@@ -1196,7 +1196,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     The ELSE clause is optional but recommended as a fallback.
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> CASE WHEN is perfect for rule-based symbology! 
+    <strong>Real-world tip:</strong> CASE WHEN is perfect for rule-based symbology! 
     In QGIS, you can use CASE expressions to set different colors for different categories.
     For example, color roads by type: highways in red, local roads in gray.
     You can also use it to control map dependency in print layouts. For example, show different titles based on map scale using CASE WHEN in the title expression.
@@ -1274,7 +1274,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
 
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> This is the foundation of graduated symbology in QGIS!
+    <strong>Real-world tip:</strong> This is the foundation of graduated symbology in QGIS!
     When you create a graduated map with 5 color classes, you're essentially writing a CASE WHEN expression.
     You can even customize these expressions in the Style panel.
     </p>`,
@@ -1416,7 +1416,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     - _ : wildcard for exactly one character
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> LIKE is perfect for filtering features in rule-based symbology.
+    <strong>Real-world tip:</strong> LIKE is perfect for filtering features in rule-based symbology.
     For example, color all roads names in the field "road_name" that contain "Highway" differently (road_name LIKE '%Highway%'), or label all parks 
     whose names start with "Central" or "central" (name ILIKE 'Central%').
     </p>`,
@@ -1491,7 +1491,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     - year(date), month(date), day(date): extract parts of a date
     - date comparisons: you can use >, <, =, etc. with dates
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> Date expressions are useful for dynamic labels that change based on time.
+    <strong>Real-world tip:</strong> Date expressions are useful for dynamic labels that change based on time.
     For example, in a project management map, you could color tasks differently based on whether 
     their due_date is past, present, or future using now() and date comparisons.
     </p>`,
@@ -1568,7 +1568,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     Use parentheses () to control the order of evaluation!
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> Complex conditions are essential for advanced map styling.
+    <strong>Real-world tip:</strong> Complex conditions are essential for advanced map styling.
     For example, you might want to highlight buildings that are both (old AND residential) OR (new AND commercial).
     This allows you to create sophisticated rule-based symbology that reflects your analysis needs.
     </p>`,
@@ -1651,7 +1651,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     It makes your expressions more readable, especially when dealing with multiple range conditions.
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> BETWEEN is perfect for graduated symbology and label rules!
+    <strong>Real-world tip:</strong> BETWEEN is perfect for graduated symbology and label rules!
     For example, you can create color gradients based on population ranges, or show different 
     label sizes for features within specific area ranges. It's also great for filtering data by 
     date ranges, like showing only projects between 2023-01-01 and 2024-12-31.
@@ -1733,7 +1733,7 @@ concat('geo', 'map') → 'geomap' OR left('geomap', 3) → 'geo' `,
     You can also use NOT IN to check if a value is NOT in the list.
     
     <p class="italic text-sm mt-2">
-    💡 <strong>Real-world tip:</strong> IN is perfect for rule-based symbology when you want to group multiple values into one category.
+    <strong>Real-world tip:</strong> IN is perfect for rule-based symbology when you want to group multiple values into one category.
     For example, you can color all major cities (London, Paris, Berlin, Rome) in red with one simple rule using IN.
     It's also great for filtering features in expressions: only show labels for specific road types, 
     or highlight buildings with specific use codes.

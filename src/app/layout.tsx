@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Header";
 import "./globals.css";
-import { AuthProvider } from '@/components/Auth/AuthProvider';
 import { ProgressProvider } from '@/components/Progress/ProgressProvider';
 import FeedbackButton from "@/components/FeedbackButton";
 export const metadata: Metadata = {
@@ -19,12 +18,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <FeedbackButton />
-        <AuthProvider>
-          <ProgressProvider>
-              <Navbar />
-            {children}
-          </ProgressProvider>
-        </AuthProvider>
+        <ProgressProvider>
+          <Navbar />
+          {children}
+        </ProgressProvider>
       </body>
     </html>
   );

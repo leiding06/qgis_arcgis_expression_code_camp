@@ -1,7 +1,7 @@
 'use client';
 //src/app/page.tsx
 
-import {  ChevronRight,  } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useProgress } from '@/components/Progress/ProgressProvider';
 import { UserProgress } from '@/types';
@@ -10,9 +10,6 @@ import { useEffect, useState } from 'react';
 export default function HomePage() {
   const router = useRouter();
   const [displayLevel, setDisplayLevel] = useState('Level 1'); //initial level
-//control login modal
-
-  //Use AuthProvider to get user info
 
   //Use ProgressProvider to get progress info
   const { progress } = useProgress();
@@ -49,7 +46,10 @@ const computeDisplayLevel = (p: UserProgress | null): string => {
       arcgisTitle: 'ArcGIS Expression Basic Editor',
       arcgisDesc: 'Learn ArcGIS Pro Arcade expressions',
 
-      comingSoon: 'Coming Soon'
+      comingSoon: 'Coming Soon',
+
+      storageTitle: 'Update: no sign-in needed any more',
+      storageDesc: "Your progress is now saved in this browser only. It won't appear in other browsers or on other devices, and clearing your browser data will remove it. Progress saved to an account before this change is not carried over."
 
   };
     
@@ -62,9 +62,17 @@ const computeDisplayLevel = (p: UserProgress | null): string => {
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8">
         
           <p className="text-xl text-gray-600">{text.subtitle}</p>
+        </div>
+
+        {/* Notice: progress is stored in the browser, no account */}
+        <div className="max-w-3xl mx-auto mb-12 bg-white border border-green-200 rounded-xl p-5">
+          <div>
+            <p className="font-semibold text-gray-800">{text.storageTitle}</p>
+            <p className="text-sm text-gray-600 mt-1">{text.storageDesc}</p>
+          </div>
         </div>
 
         <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">

@@ -73,7 +73,7 @@ export interface ExerciseStep {
 
 
 
-    // path config
+    // path config - not in-use for now, but can be used to drive the UI in the future
     export interface PathConfig {
     type: PathType; //QGIS or ArcGIS
     title:  string; // e.g., 'QGIS Expression Basic Editor'

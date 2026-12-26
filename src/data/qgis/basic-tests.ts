@@ -84,7 +84,7 @@ export interface TestQuestion {
             type: 'code-input',
             question: "Create a label field that shows: 'Name: [name] - Type: [type]'",
             points: 1,
-            fieldContext: "You have fields <code>name</code> and <code>type</code>.",
+            fieldContext: "You have fields <code>name</code> and <code>type</code>. Spaces inside the quotes matter.",
             placeholder: "// Your expression",
             correctAnswers: [
             "'Name: ' || \"name\" || ' - Type: ' || \"type\"",
