@@ -6,19 +6,17 @@ import { useRouter, useParams } from 'next/navigation';
 import { ChevronRight, Check, X, Trophy, BookOpen } from 'lucide-react';
 import { getTestByLevel } from '@/data/qgis/basic-tests';
 import { validateAnswer } from '@/utils/validator';
-import { useAuth } from '@/components/Auth/AuthProvider';
 import { useProgress } from '@/components/Progress/ProgressProvider';
 
 export default function TestPage() {
     const router = useRouter();
     const params = useParams();
     const level = parseInt(params.level as string);
-    console.log("TestPage rendering, level:", level);
+
     const test = getTestByLevel(level);
-    console.log("test found:", test?.title); 
-    const { user } = useAuth();
+
     const { completeTest } = useProgress();
-    console.log("user:", user, "completeTest:", typeof completeTest); 
+
 
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [userAnswers, setUserAnswers] = useState<{ [key: number]: string | number }>({});
@@ -43,7 +41,6 @@ export default function TestPage() {
     }
     
     const currentQuestion = test.questions[currentQuestionIndex];
-    console.log("currentQuestion:", currentQuestion);
 
 
     const isLastQuestion = currentQuestionIndex === test.questions.length - 1;
@@ -51,7 +48,7 @@ export default function TestPage() {
     
 
     const handleMultipleChoiceAnswer = (optionIndex: number) => {
-console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQuestion.id);
+
         setUserAnswers({
         ...userAnswers,
         [currentQuestion.id]: optionIndex
@@ -66,7 +63,7 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
     };
 
 
-    const handleNext = async () => {
+    const handleNext = () => {
         if (isLastQuestion) {
         let totalScore = 0;
         test.questions.forEach((question) => {
@@ -88,16 +85,7 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
         
         setScore(totalScore);
         setIsTestComplete(true);
-        if (user) {
-            await completeTest(
-                'QGIS',
-                'basic',
-                level,
-                totalScore,
-                test.totalScore,
-                totalScore >= test.passingScore
-            );
-        }
+        completeTest('QGIS', 'basic', level, totalScore >= test.passingScore);
         } else {
         setCurrentQuestionIndex(currentQuestionIndex + 1);
     };
@@ -120,9 +108,9 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
         setIsTestComplete(false);
         setShowResults(false);
     };
-    console.log("reached isPassed");
+
     const isPassed = score >= test.passingScore;
-    console.log("isPassed calculated:", isPassed, "score:", score, "passingScore:", test.passingScore);
+
 
     // Test completion screen
     if (isTestComplete && !showResults) {
@@ -296,7 +284,7 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
                         {question.explanation && (
                             <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border-2 border-blue-200">
                             <div className="text-sm text-blue-900">
-                                <span className="font-bold">💡 Explanation: </span>
+                                <span className="font-bold">Explanation: </span>
                                 {question.explanation}
                             </div>
                             </div>
@@ -314,7 +302,7 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
                 onClick={handleRetakeTest}
                 className="flex-1 px-6 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-bold text-lg hover:from-emerald-700 hover:to-teal-700 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
                 >
-                🔄 Retake Test
+                Retake Test
                 </button>
                 <button
                 onClick={() => router.push('/qgis/basic')}
@@ -327,8 +315,7 @@ console.log("answer clicked, id:", currentQuestion.id, "type:", typeof currentQu
         </div>
         );
     }
-    console.log("About to render, isPassed:", isPassed);
-console.log("isTestComplete:", isTestComplete, "showResults:", showResults);
+
 
     // Main test interface
     return (
@@ -458,7 +445,7 @@ console.log("isTestComplete:", isTestComplete, "showResults:", showResults);
                 disabled={userAnswers[currentQuestion.id] === undefined}
                 className="px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-bold text-lg hover:from-emerald-700 hover:to-teal-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
-                {isLastQuestion ? 'Submit Test 🚀' : 'Next →'}
+                {isLastQuestion ? 'Submit Test' : 'Next →'}
                 </button>
             </div>
             </div>

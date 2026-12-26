@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronRight, Check, X } from 'lucide-react';
 import { useRouter, useParams } from 'next/navigation';
-import { useAuth } from '@/components/Auth/AuthProvider';
 import { validateAnswer } from '@/utils/validator';
 import { qgisBasicSteps } from '@/data/qgis/basic-steps';
 import { AttributeTable } from '@/components/AttributeTable';
@@ -73,7 +72,6 @@ export default function ExercisePage() {
     const [showHints, setShowHints] = useState(false);
     const [hasSubmitted, setHasSubmitted] = useState(false); // New state to track if user has submitted
     const [showLevelComplete, setShowLevelComplete] = useState(false); // New state for level completion
-    const { user } = useAuth();
     const { completeStep } = useProgress();
     const [wrongCount, setWrongCount] = useState(0);
     
@@ -151,12 +149,7 @@ export default function ExercisePage() {
 
 
 
-    const handleSubmit = async () => {
-
-        if (!user) {
-            alert("Please login to save your progress.");
-            return;
-            }
+    const handleSubmit = () => {
         const isCorrect = validateAnswer(userCode, currentStep.correctAnswers);
         setShowFeedback(isCorrect ? 'correct' : 'wrong');
         setHasSubmitted(true); // Mark that user has submitted
@@ -164,7 +157,7 @@ export default function ExercisePage() {
         if (isCorrect) {
             setWrongCount(0); // Reset wrong count when user starts editing again
 
-            await completeStep('QGIS', 'basic', currentStep.level, stepId);
+            completeStep('QGIS', 'basic', currentStep.level, stepId);
 
             setShowHints(false);
 
@@ -337,7 +330,7 @@ export default function ExercisePage() {
                 {showHints && (
                     <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                     <h3 className="text-sm font-semibold text-blue-700 mb-2">
-                        💡 {text.hints}
+                        {text.hints}
                     </h3>
                     <ul className="text-sm list-disc list-inside text-gray-700 space-y-1">
                         {currentStep.hints.map((hint, idx) => (

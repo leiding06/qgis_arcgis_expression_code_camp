@@ -24,7 +24,7 @@ export default function QGISBasicPage() {
 const { progress } = useProgress();
 
 useEffect(() => {
-    console.log('progress at submit time:', JSON.stringify(progress?.qgis?.basic));
+
     
     if (progress && progress.qgis?.basic) {
         const allCompleted: number[] = [];
